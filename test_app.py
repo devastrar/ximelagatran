@@ -28,12 +28,21 @@ app.dependency_overrides[get_db] = override_get_db
 # Create test client
 client = TestClient(app)
 
+# Create tables for testing
+Base.metadata.create_all(bind=engine)
+
 # Fixture to setup database
 @pytest.fixture(scope="function")
 def setup_db():
-    Base.metadata.create_all(bind=engine)
+    # Tables already created at module level, just clean up after each test
     yield
-    Base.metadata.drop_all(bind=engine)
+    # Clean up data but keep tables
+    from sqlalchemy import delete
+    from app import User, Drug
+    with engine.connect() as conn:
+        conn.execute(delete(Drug))
+        conn.execute(delete(User))
+        conn.commit()
 
 # Test health check
 def test_health_check():

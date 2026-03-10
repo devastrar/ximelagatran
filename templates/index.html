@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ximelagatran Drug Information System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚗️ Ximelagatran DB</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/drugs/new" class="auth-only">Add Drug</a></li>
+                <li><a href="/login" class="guest-only">Login</a></li>
+                <li><a href="/signup" class="guest-only">Signup</a></li>
+                <li><a href="#" id="logoutLink" class="auth-only">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Ximelagatran Drug Information System</h1>
+            <p>A comprehensive database for managing drug information, focusing on Ximelagatran and related pharmaceutical compounds.</p>
+            <a href="/drugs/new" class="btn btn-primary auth-only">Add New Drug</a>
+            <a href="/signup" class="btn btn-secondary guest-only">Get Started</a>
+        </section>
+
+        <section class="search-section">
+            <div class="card">
+                <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search drugs by name or generic name...">
+            </div>
+        </section>
+
+        <section class="drugs-section">
+            <h2 class="card-title">Recent Drugs</h2>
+            <div class="drug-grid">
+                {% for drug in drugs %}
+                <div class="drug-card">
+                    <h3>{{ drug.name }}</h3>
+                    <p class="generic-name">{{ drug.generic_name }}</p>
+                    <p class="description">{{ drug.description[:150] }}{% if drug.description|length > 150 %}...{% endif %}</p>
+                    <div class="actions">
+                        <a href="/drugs/{{ drug.id }}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card">
+                    <p>No drugs in the database yet. <a href="/drugs/new">Add the first one!</a></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Ximelagatran Drug Information System. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

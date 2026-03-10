@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ drug.name }} - Ximelagatran DB</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚗️ Ximelagatran DB</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/drugs/new" class="auth-only">Add Drug</a></li>
+                <li><a href="/login" class="guest-only">Login</a></li>
+                <li><a href="/signup" class="guest-only">Signup</a></li>
+                <li><a href="#" id="logoutLink" class="auth-only">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="drug-detail">
+            <div class="drug-header">
+                <h1>{{ drug.name }}</h1>
+                <p class="subtitle">{{ drug.generic_name }}</p>
+                {% if drug.brand_name %}
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Brand: {{ drug.brand_name }}</p>
+                {% endif %}
+            </div>
+
+            {% if drug.chemical_formula or drug.molecular_weight %}
+            <div class="drug-section">
+                <h2>Chemical Information</h2>
+                {% if drug.chemical_formula %}
+                <p><strong>Formula:</strong> {{ drug.chemical_formula }}</p>
+                {% endif %}
+                {% if drug.molecular_weight %}
+                <p><strong>Molecular Weight:</strong> {{ drug.molecular_weight }} g/mol</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if drug.description %}
+            <div class="drug-section">
+                <h2>Description</h2>
+                <p>{{ drug.description }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.mechanism_of_action %}
+            <div class="drug-section">
+                <h2>Mechanism of Action</h2>
+                <p>{{ drug.mechanism_of_action }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.indications %}
+            <div class="drug-section">
+                <h2>Indications</h2>
+                <p>{{ drug.indications }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.dosage %}
+            <div class="drug-section">
+                <h2>Dosage</h2>
+                <p>{{ drug.dosage }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.side_effects %}
+            <div class="drug-section">
+                <h2>Side Effects</h2>
+                <p>{{ drug.side_effects }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.contraindications %}
+            <div class="drug-section">
+                <h2>Contraindications</h2>
+                <p>{{ drug.contraindications }}</p>
+            </div>
+            {% endif %}
+
+            {% if drug.drug_interactions %}
+            <div class="drug-section">
+                <h2>Drug Interactions</h2>
+                <p>{{ drug.drug_interactions }}</p>
+            </div>
+            {% endif %}
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;" class="auth-only">
+                <a href="/drugs/{{ drug.id }}/edit" class="btn btn-primary">Edit Drug</a>
+                <button id="deleteDrugBtn" class="btn btn-danger">Delete Drug</button>
+                <input type="hidden" id="drugId" value="{{ drug.id }}">
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <a href="/" class="btn btn-secondary">← Back to List</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Ximelagatran Drug Information System. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

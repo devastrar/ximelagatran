@@ -1,0 +1,74 @@
+site_name: Ximelagatran Drug Information System
+site_description: Documentation for the Ximelagatran Drug Information Management System
+site_author: Ximelagatran Team
+copyright: Copyright 2024 Ximelagatran Team
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: cyan
+      accent: pink
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: cyan
+      accent: pink
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Configuration: getting-started/configuration.md
+    - Quick Start: getting-started/quickstart.md
+  - API Reference:
+    - Authentication: api/authentication.md
+    - Users: api/users.md
+    - Drugs: api/drugs.md
+  - User Guide:
+    - Creating an Account: user-guide/account.md
+    - Managing Drugs: user-guide/drugs.md
+    - Search: user-guide/search.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Testing: development/testing.md
+    - Deployment: development/deployment.md
+  - About:
+    - License: about/license.md
+    - Changelog: about/changelog.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/ximelagatran
+  version:
+    provider: mike

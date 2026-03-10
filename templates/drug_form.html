@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if drug %}Edit Drug{% else %}Add New Drug{% endif %} - Ximelagatran DB</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚗️ Ximelagatran DB</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/drugs/new">Add Drug</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2 class="card-title">{% if drug %}Edit Drug{% else %}Add New Drug{% endif %}</h2>
+            
+            <form id="drugForm">
+                {% if drug %}
+                <input type="hidden" name="drug_id" id="drugId" value="{{ drug.id }}">
+                {% endif %}
+                
+                <div class="form-group">
+                    <label for="name">Drug Name *</label>
+                    <input type="text" id="name" name="name" class="form-control" required 
+                           value="{{ drug.name if drug else '' }}" placeholder="e.g., Ximelagatran">
+                </div>
+                
+                <div class="form-group">
+                    <label for="generic_name">Generic Name *</label>
+                    <input type="text" id="generic_name" name="generic_name" class="form-control" required 
+                           value="{{ drug.generic_name if drug else '' }}" placeholder="e.g., Ximelagatran">
+                </div>
+                
+                <div class="form-group">
+                    <label for="brand_name">Brand Name</label>
+                    <input type="text" id="brand_name" name="brand_name" class="form-control" 
+                           value="{{ drug.brand_name if drug else '' }}" placeholder="e.g., Exanta">
+                </div>
+                
+                <div class="form-group">
+                    <label for="chemical_formula">Chemical Formula</label>
+                    <input type="text" id="chemical_formula" name="chemical_formula" class="form-control" 
+                           value="{{ drug.chemical_formula if drug else '' }}" placeholder="e.g., C24H35N5O5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="molecular_weight">Molecular Weight</label>
+                    <input type="number" step="0.01" id="molecular_weight" name="molecular_weight" class="form-control" 
+                           value="{{ drug.molecular_weight if drug else '' }}" placeholder="e.g., 473.57">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" class="form-control" placeholder="Brief description of the drug...">{{ drug.description if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mechanism_of_action">Mechanism of Action</label>
+                    <textarea id="mechanism_of_action" name="mechanism_of_action" class="form-control" placeholder="How does the drug work?...">{{ drug.mechanism_of_action if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="indications">Indications</label>
+                    <textarea id="indications" name="indications" class="form-control" placeholder="What conditions does it treat?...">{{ drug.indications if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dosage">Dosage</label>
+                    <textarea id="dosage" name="dosage" class="form-control" placeholder="Recommended dosage information...">{{ drug.dosage if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="side_effects">Side Effects</label>
+                    <textarea id="side_effects" name="side_effects" class="form-control" placeholder="Known side effects...">{{ drug.side_effects if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contraindications">Contraindications</label>
+                    <textarea id="contraindications" name="contraindications" class="form-control" placeholder="When should this drug not be used?...">{{ drug.contraindications if drug else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="drug_interactions">Drug Interactions</label>
+                    <textarea id="drug_interactions" name="drug_interactions" class="form-control" placeholder="Known drug interactions...">{{ drug.drug_interactions if drug else '' }}</textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary">
+                        {% if drug %}Update Drug{% else %}Create Drug{% endif %}
+                    </button>
+                    <a href="/" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Ximelagatran Drug Information System. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

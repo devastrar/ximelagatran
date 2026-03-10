@@ -1,0 +1,36 @@
+# Ximelagatran Drug Information System Configuration
+
+app:
+  name: "Ximelagatran Drug Information System"
+  version: "1.0.0"
+  description: "A comprehensive drug information management system"
+  debug: false
+
+database:
+  url: "sqlite:///./ximelagatran.db"
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+
+security:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+  password_hash_algorithm: "bcrypt"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+features:
+  enable_registration: true
+  enable_drug_creation: true
+  enable_drug_editing: true
+  enable_drug_deletion: true
